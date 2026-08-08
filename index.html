@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- Character encoding -->
+    <meta charset="UTF-8" />
+
+    <!-- Responsive viewport -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Browser tab title -->
+    <title>SaaS Admin Dashboard</title>
+
+    <script>
+      document.documentElement.dataset.theme =
+        localStorage.getItem("theme") === "dark" ? "dark" : "light";
+    </script>
+
+    <!-- Google Font: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/variables.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+  </head>
+
+  <body>
+    <div class="dashboard">
+      <div id="loader">
+        <div class="loader-spinner"></div>
+        <h2>DashFlow</h2>
+      </div>
+
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <div class="logo">
+            <i class="fa-solid fa-layer-group"></i>
+
+            <span>DashFlow</span>
+          </div>
+
+          <button id="sidebarToggle" class="sidebar-toggle">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+        </div>
+
+        <nav class="sidebar-nav">
+          <a href="#" class="nav-item active">
+            <i class="fa-solid fa-chart-line"></i>
+            <span>Dashboard</span>
+          </a>
+
+          <a href="#" class="nav-item">
+            <i class="fa-solid fa-chart-column"></i>
+            <span>Analytics</span>
+          </a>
+
+          <a href="#" class="nav-item">
+            <i class="fa-solid fa-cart-shopping"></i>
+            <span>Sales</span>
+          </a>
+
+          <a href="#" class="nav-item">
+            <i class="fa-solid fa-box"></i>
+            <span>Products</span>
+          </a>
+
+          <a href="#" class="nav-item">
+            <i class="fa-solid fa-users"></i>
+            <span>Customers</span>
+          </a>
+
+          <a href="#" class="nav-item">
+            <i class="fa-solid fa-gear"></i>
+            <span>Settings</span>
+          </a>
+        </nav>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="topbar-left">
+            <div class="search-box">
+              <i class="fa-solid fa-magnifying-glass"></i>
+
+              <input type="text" placeholder="Search anything..." />
+            </div>
+          </div>
+
+          <div class="topbar-right">
+            <button class="icon-btn theme-toggle">
+              <i class="fa-solid fa-moon"></i>
+            </button>
+
+              <div class="notification-wrapper">
+
+                <button class="icon-btn" id="notificationBtn">
+                  <i class="fa-regular fa-bell"></i>
+                </button>
+
+                <div class="notification-dropdown" id="notificationDropdown">
+
+                  <h4>Notifications</h4>
+
+                  <div class="notification-item">
+                    🛒 New order received
+                    <small>2 min ago</small>
+                  </div>
+
+                  <div class="notification-item">
+                    👤 New customer joined
+                    <small>10 min ago</small>
+                  </div>
+
+                  <div class="notification-item">
+                    💰 Monthly revenue updated
+                    <small>1 hour ago</small>
+                  </div>
+
+                  <a href="#">View All</a>
+
+                </div>
+
+            </div>
+
+            <button class="icon-btn">
+              <i class="fa-regular fa-envelope"></i>
+            </button>
+
+            <div class="profile">
+              <img src="https://i.pravatar.cc/40" alt="User Avatar" />
+
+              <div class="profile-info">
+                <span class="profile-name">John Doe</span>
+                <span class="profile-role">Admin</span>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <section class="content" id="pageContent">
+          <div class="page-header">
+            <div>
+              <h1>Dashboard</h1>
+              <p>Welcome back, John! 👋</p>
+            </div>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon">
+                <i class="fa-solid fa-dollar-sign"></i>
+              </div>
+
+              <div class="stat-info">
+                <h3>Total Revenue</h3>
+                <h2>$24,780</h2>
+                <span>+12.5% this month</span>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon">
+                <i class="fa-solid fa-cart-shopping"></i>
+              </div>
+
+              <div class="stat-info">
+                <h3>Total Orders</h3>
+                <h2>1,342</h2>
+                <span>+8.1% this month</span>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon">
+                <i class="fa-solid fa-users"></i>
+              </div>
+
+              <div class="stat-info">
+                <h3>Customers</h3>
+                <h2>2,856</h2>
+                <span>+15.3% this month</span>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon">
+                <i class="fa-solid fa-chart-line"></i>
+              </div>
+
+              <div class="stat-info">
+                <h3>Conversion Rate</h3>
+                <h2>3.24%</h2>
+                <span>-2.4% this month</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="charts-grid">
+            <!-- Revenue Chart -->
+            <div class="chart-card">
+              <div class="card-header">
+                <h3>Revenue Overview</h3>
+                <button>Monthly</button>
+              </div>
+
+              <canvas id="revenueChart"></canvas>
+            </div>
+
+            <!-- Sales Chart -->
+            <div class="chart-card">
+              <div class="card-header">
+                <h3>Sales Analytics</h3>
+                <button>Weekly</button>
+              </div>
+
+              <canvas id="salesChart"></canvas>
+            </div>
+          </div>
+          <div class="bottom-grid">
+            <!-- Recent Orders -->
+
+            <div class="table-card">
+              <div class="card-header">
+                <h3>Recent Orders</h3>
+                <button>View All</button>
+              </div>
+
+              <table>
+                <thead>
+                  <tr>
+                    <th>Customer</th>
+                    <th>Product</th>
+                    <th>Status</th>
+                    <th>Amount</th>
+                  </tr>
+                </thead>
+
+                <tbody>
+                  <tr>
+                    <td>John Smith</td>
+                    <td>MacBook Pro</td>
+                    <td><span class="status completed">Completed</span></td>
+                    <td>$2,499</td>
+                  </tr>
+
+                  <tr>
+                    <td>Sarah Lee</td>
+                    <td>iPhone 16</td>
+                    <td><span class="status pending">Pending</span></td>
+                    <td>$999</td>
+                  </tr>
+
+                  <tr>
+                    <td>David Kim</td>
+                    <td>AirPods Pro</td>
+                    <td><span class="status cancelled">Cancelled</span></td>
+                    <td>$249</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Top Products -->
+
+            <div class="table-card">
+              <div class="card-header">
+                <h3>Top Products</h3>
+                <button>This Month</button>
+              </div>
+
+              <table>
+                <thead>
+                  <tr>
+                    <th>Product</th>
+                    <th>Sales</th>
+                  </tr>
+                </thead>
+
+                <tbody>
+                  <tr>
+                    <td>MacBook Pro</td>
+                    <td>520</td>
+                  </tr>
+
+                  <tr>
+                    <td>iPhone 16</td>
+                    <td>465</td>
+                  </tr>
+
+                  <tr>
+                    <td>Apple Watch</td>
+                    <td>380</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="js/storage.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>

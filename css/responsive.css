@@ -1,0 +1,63 @@
+/* ============================
+   TABLET (1024px)
+============================ */
+
+@media (max-width:1024px){
+
+    .stats-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .charts-grid{
+        grid-template-columns:1fr;
+    }
+
+    .bottom-grid{
+        grid-template-columns:1fr;
+    }
+
+}
+
+/* ============================
+   MOBILE (768px)
+============================ */
+
+@media (max-width:768px){
+
+    .dashboard{
+        grid-template-columns:1fr;
+    }
+
+    .sidebar{
+        display:none;
+    }
+
+    .topbar{
+        flex-direction:column;
+        align-items:stretch;
+        gap:16px;
+    }
+
+    .topbar-right{
+        justify-content:flex-end;
+        gap:12px;
+    }
+
+    .stats-grid{
+        grid-template-columns:1fr;
+    }
+
+    .search-box{
+        width:100%;
+    }
+
+    .profile-info{
+        display:none;
+    }
+
+    .content{
+        padding:24px;
+    }
+
+}
+
