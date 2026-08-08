@@ -19,7 +19,7 @@ The main focus of this project was creating a clean, consistent, and practical d
 - 🔔 Notification interaction
 - 🌙 Dark and light mode
 - ⚙️ Account settings
-- 📱 Responsive layout
+- 🖥️ Desktop-focused dashboard layout
 - 🔎 Global search interface
 
 ## 🎨 UI/UX Focus
@@ -32,7 +32,7 @@ This project focuses on:
 - Clear data presentation
 - Accessible color contrast
 - Light and dark themes
-- Responsive design
+- Desktop-first UI design
 - Simple and intuitive navigation
 
 ## 🛠️ Technologies
