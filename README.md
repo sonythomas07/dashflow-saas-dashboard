@@ -8,6 +8,8 @@ DashFlow is a dashboard interface designed to help administrators monitor busine
 
 The main focus of this project was creating a clean, consistent, and practical dashboard experience while implementing the design as a functional frontend.
 
+🔗 **Live Demo:** https://sonythomas07.github.io/dashflow-saas-dashboard/
+
 ## ✨ Features
 
 - 📊 Dashboard with business overview and key metrics
